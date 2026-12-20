@@ -22,3 +22,11 @@ docker compose logs -f api
 ```
 
 依存関係を変更したら `docker compose up --build` で再ビルドします。
+
+## Request spec
+
+証明書の準備後、`rails-api` で実行します。起動中の開発サーバーとは別のコンテナで、通常のログイン・ログアウトと DBSC の登録・更新を検証します。ブラウザの代わりにテスト内で ES256 の鍵を生成して JWT に署名します。
+
+```bash
+docker compose run --build --rm --no-deps api bundle exec rspec
+```
