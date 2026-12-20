@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - .:/app
+      - ../localhost.pem:/certs/localhost.pem:ro
+      - ../localhost-key.pem:/certs/localhost-key.pem:ro
